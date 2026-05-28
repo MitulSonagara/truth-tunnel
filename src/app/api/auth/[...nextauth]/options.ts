@@ -29,7 +29,6 @@ export const authOptions: NextAuthOptions = {
             async authorize(credentials: any) {
 
                 if (!credentials) {
-                    console.log("Credentials are missing");
                     throw new Error("Missing credentials");
                 }
                 const user = await db.user.findFirst({
@@ -42,12 +41,10 @@ export const authOptions: NextAuthOptions = {
                 });
 
                 if (!user) {
-                    console.log("No user found with this email/username");
                     throw new Error("No user found with this email");
                 }
 
                 if (!user.isVerified) {
-                    console.log("User found but not verified");
                     throw new Error("Please verify your account before login");
                 }
 
@@ -56,10 +53,8 @@ export const authOptions: NextAuthOptions = {
                     : false;
 
                 if (isPasswordCorrect) {
-                    console.log("Password matched, returning user", user);
                     return user;
                 } else {
-                    console.log("Incorrect password");
                     throw new Error("Incorrect password");
                 }
             },
@@ -70,7 +65,6 @@ export const authOptions: NextAuthOptions = {
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
             allowDangerousEmailAccountLinking: true, // Enable email account linking
             profile(profile) {
-                console.log("Google profile received", profile);
                 return {
                     id: profile.sub, // Google user ID
                     name: profile.name,
@@ -92,7 +86,6 @@ export const authOptions: NextAuthOptions = {
             if (account?.provider == "credentials" && user) {
                 return true;
             }
-            console.log("Google signIn callback - profile", profile);
             if (!profile) {
 
                 return false

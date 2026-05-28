@@ -33,7 +33,7 @@ export async function DELETE(request: Request) {
         }, { status: 200 })
 
     } catch (error) {
-        console.log("Errors in deleting route")
+        console.error("Errors in deleting route")
         return Response.json({
             success: false,
             message: "Error deleting message"

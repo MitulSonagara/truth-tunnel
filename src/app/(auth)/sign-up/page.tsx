@@ -106,7 +106,7 @@ const Page = () => {
             <h1 className="text-xl font-bold text-red-500 tracking-tight lg:text-5xl mb-2">
               Truth-Tunnel
             </h1>
-            <p className="mb-2">Sign In to start your anonymous adventure.</p>
+            <p className="mb-2 text-gray-700 dark:text-gray-300">Sign In to start your anonymous adventure.</p>
           </div>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

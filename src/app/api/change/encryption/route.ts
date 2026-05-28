@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     }), { status: 200 });
 
   } catch (error) {
-    console.log("Error changing keys", error);
+        console.error("Error changing keys", error);
 
     return new Response(JSON.stringify({
       success: false,

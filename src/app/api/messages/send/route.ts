@@ -37,7 +37,7 @@ export async function POST(request: Request) {
         }), { status: 200 });
 
     } catch (error) {
-        console.log("Error adding messages", error);
+        console.error("Error adding messages", error);
 
         return new Response(JSON.stringify({
             success: false,

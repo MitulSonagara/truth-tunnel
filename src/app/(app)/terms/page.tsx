@@ -1,13 +1,10 @@
-"use client"
 import React from 'react';
-import Navbar from "@/components/Navbar"; // Optional: Reuse Navbar
-import ScrollToTopButton from "@/components/ScrollToTopButton"; // Optional: ScrollToTop Button
-import { useTheme } from 'next-themes';
+import Navbar from "@/components/Navbar";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
 
 const TermsPage = () => {
-  const { resolvedTheme } = useTheme();
   return (
-    <div className={`min-h-screen ${resolvedTheme === 'light' ? 'bg-white' : 'bg-black'} font-bold transition-colors duration-300`}>
+    <div className="min-h-screen bg-white dark:bg-black text-gray-900 dark:text-gray-100 transition-colors duration-300">
       <Navbar /> {/* Optional: Navbar */}
       <div className="container mx-auto py-24 px-4 pt-5 mt-8 sm:px-6 lg:px-8 border rounded-lg shadow-lg">
         <h1 className="text-5xl font-extrabold mb-10 text-center border-b-4 border-red-900 pb-4 text-red-700">Terms of Use</h1>
@@ -108,7 +105,7 @@ const TermsPage = () => {
 
         <h2 className="text-3xl text-red-600 font-bold mb-4">9. Contact Information</h2>
         <p className="mb-6 text-lg font-normal">
-          If you have any questions or concerns about these terms, please contact us at <a href="mailto:support@truthtunnel.com" className="text-white underline">support@truthtunnel.com</a>.
+          If you have any questions or concerns about these terms, please contact us at <a href="mailto:support@truthtunnel.com" className="text-red-600 underline">support@truthtunnel.com</a>.
         </p>
       </div>
 

@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     }), { status: 200 });
 
   } catch (error) {
-    console.log("Error changing username", error);
+        console.error("Error changing username", error);
 
     return new Response(JSON.stringify({
       success: false,

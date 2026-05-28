@@ -36,7 +36,7 @@ export async function GET(request: Request) {
     }), { status: 200 });
 
   } catch (error) {
-    console.log("Error fetching encryption test", error);
+        console.error("Error fetching encryption test", error);
 
     return new Response(JSON.stringify({
       success: false,

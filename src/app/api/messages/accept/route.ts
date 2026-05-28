@@ -45,7 +45,7 @@ export async function POST(request: Request) {
         }, { status: 200 })
 
     } catch (error) {
-        console.log("Failed to update user status to accept messages")
+        console.error("Failed to update user status to accept messages")
         return Response.json({
             success: false,
             message: "Failed to update user status to accept messages"
@@ -83,7 +83,6 @@ export async function GET(request: Request) {
             isAcceptingMessages: foundUser.isAcceptingMessage
         }, { status: 200 })
     } catch (error) {
-        // console.log("Error in getting message acceptance status, ",error)
         return Response.json({
             success: false,
             message: "Error in getting message acceptance status"

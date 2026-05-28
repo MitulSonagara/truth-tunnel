@@ -45,7 +45,6 @@ const Page = () => {
       const response = await axios.post(`/api/forgot-password/sendotp`, {
         email: data.email,
       });
-      console.log(response);
       toast.success("Success", { description: response.data.message });
       router.replace(`/forgot-password/otp-verify/${response.data.username}`);
     } catch (error) {

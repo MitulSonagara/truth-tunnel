@@ -35,7 +35,6 @@ export default function EncryptionKeyModal() {
     setLoading(true); // Start loading
     try {
       // Generate key pair (RSA or whichever algorithm you're using)
-      console.log("GENERATING...");
       const worker = new Worker(
         new URL("../../workers/crypto.ts", import.meta.url),
         {

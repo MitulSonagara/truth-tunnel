@@ -45,7 +45,7 @@ export async function GET(request: Request) {
     }), { status: 200 });
 
   } catch (error) {
-    console.log("Error fetching keys", error);
+        console.error("Error fetching keys", error);
 
     return new Response(JSON.stringify({
       success: false,

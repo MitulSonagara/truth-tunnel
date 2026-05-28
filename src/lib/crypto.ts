@@ -13,12 +13,10 @@ export function decryptMessage(privateKeyPem: string, encryptedMessage: string):
   try {
     const privateKey = forge.pki.privateKeyFromPem(privateKeyPem);
     const decodedMessage = forge.util.decode64(encryptedMessage); // Ensure proper decoding
-    console.log("Decoded Message Length: ", decodedMessage.length); // Debug: log length of the decoded message
-
     const decryptedMessage = privateKey.decrypt(decodedMessage, 'RSA-OAEP');
-    return decryptedMessage; // Return the decrypted message
+    return decryptedMessage;
   } catch (error) {
-    console.log("Decryption failed: ", error);
+    console.error("Decryption failed: ", error);
     return encryptedMessage.substring(0, 25);
   }
 }

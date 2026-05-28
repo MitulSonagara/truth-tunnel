@@ -26,7 +26,6 @@ const Testimonial = () => {
     const changeEncryptionKeyModal = useChangeEncryptionKeyModal();
 
     const { resolvedTheme } = useTheme();
-    console.log(resolvedTheme)
     const [active, setActive] = useState<number>(3); // Define 'active' as a number
     const items: TestimonialItem[] = [
         {

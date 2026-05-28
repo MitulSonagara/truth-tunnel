@@ -27,7 +27,6 @@ const ContributorsPage = () => {
     fetchContributors();
   }, []);
 
-  console.log(contributors);
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-black text-gray-900 dark:text-white transition-colors duration-300">
       <Navbar />

@@ -16,7 +16,7 @@ const transporter = nodemailer.createTransport({
 // Verify transporter setup
 
 transporter.verify().then(() => {
-    console.log("Nodemailer transporter is ready.");
+    // ready
 }).catch((error) => {
     console.error("Error setting up nodemailer transporter:", error);
 });
@@ -55,7 +55,6 @@ export async function sendVerificationEmail(email: string, username: string, ver
             html: htmlContent, // html body (if you want to use HTML)
         });
 
-        console.log("Verification email sent:", info.messageId);
         return { success: true };
     } catch (error) {
         console.error("Error sending verification email:", error);

@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     }), { status: 200 });
 
   } catch (error) {
-    console.log("Error adding keys", error);
+        console.error("Error adding keys", error);
 
     return new Response(JSON.stringify({
       success: false,

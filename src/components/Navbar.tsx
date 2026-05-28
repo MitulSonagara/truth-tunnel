@@ -35,7 +35,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false); // State to manage hamburger menu
 
   return (
-    <nav className="bg-gray-100 dark:bg-transparent shadow-md border-b">
+    <nav className="bg-gray-100 dark:bg-transparent text-gray-900 dark:text-white shadow-md border-b">
       <div className="flex justify-between items-center p-3 md:px-16">
         <Link href="/">
           <Image
@@ -154,7 +154,7 @@ const Navbar = () => {
 
       {/* Mobile Links */}
       {isOpen && (
-        <div className="md:hidden flex flex-col items-center bg-gray-100 dark:bg-gray-800 border-t">
+        <div className="md:hidden flex flex-col items-center bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white border-t">
         {loggedIn && (
           <Link
             href="/dashboard"

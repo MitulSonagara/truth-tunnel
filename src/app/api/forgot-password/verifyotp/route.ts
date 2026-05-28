@@ -19,10 +19,6 @@ export async function POST(request: Request) {
                 status: 400
             });
         }
-        console.log(existingUser.forgotOTP)
-        console.log(otp);
-        
-
         if(existingUser.forgotOTP !== otp){
             return new Response(JSON.stringify({
                 success: false,

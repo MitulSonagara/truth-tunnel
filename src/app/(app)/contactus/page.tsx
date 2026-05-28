@@ -26,7 +26,6 @@ const EnhancedFormPage: React.FC = () => {
       return;
     }
 
-    console.log("Form submitted:", { name, email, phone, category, message });
     setSubmitted(true);
     setName("");
     setEmail("");
@@ -101,8 +100,9 @@ const EnhancedFormPage: React.FC = () => {
                     type="tel"
                     placeholder="Phone Number"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                     required
+                    pattern="[0-9]*"
                     className="w-full p-2 border-b border-gray-300 rounded-none bg-transparent focus:outline-none focus:ring-0 focus:border-red-500"
                   />
                 </div>
